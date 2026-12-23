@@ -1,0 +1,12 @@
+{
+  "name": "git-sidecar",
+  "displayName": "Git Status",
+  "version": "0.1.0",
+  "logo": "assets/logo.svg",
+  "description": "Multi-repository Git status sidecar pane with collapsible repo/file trees, inline diff viewer, quick file editor, and staging/commit controls.",
+  "suggestedPrompts": [
+    "Open the Git Status sidecar pane for this workspace",
+    "Review my modified files across all repositories in this directory",
+    "Summarize uncommitted changes in the current project"
+  ]
+}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Git Status</title>
+  <script src="/preload.js"></script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="brand">
+          <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="6" cy="6" r="3"></circle>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="12" r="3"></circle>
+            <path d="M6 9v6"></path>
+            <path d="M6 9c0 3 12 0 12 3"></path>
+          </svg>
+          <span class="brand-title">Git Status</span>
+          <span id="repo-count-pill" class="pill pill-muted">0 repos</span>
+        </div>
+        <div class="topbar-actions">
+          <button id="btn-view-mode" class="icon-btn" title="Toggle Tree / Flat view" aria-label="Toggle Tree or Flat view">Tree</button>
+          <button id="btn-hide-clean" class="icon-btn" title="Hide clean repositories" aria-label="Hide clean repositories">Dirty</button>
+          <button id="btn-refresh" class="icon-btn" title="Refresh repositories" aria-label="Refresh">↻</button>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <input id="filter-input" class="input" type="search" placeholder="Filter repos or files…" autocomplete="off" />
+        <button id="btn-root-toggle" class="icon-btn" title="Set or override workspace root path">Path</button>
+      </div>
+
+      <div id="root-bar" class="root-bar hidden">
+        <input id="root-input" class="input" type="text" placeholder="/path/to/workspace" autocomplete="off" />
+        <button id="btn-root-apply" class="btn btn-primary btn-sm">Load</button>
+        <button id="btn-root-reset" class="btn btn-ghost btn-sm" title="Reset to active workspace">Auto</button>
+      </div>
+    </header>
+
+    <main class="main-split">
+      <section id="repo-list" class="repo-list" aria-label="Git repositories">
+        <div class="empty-state">Loading workspace repositories…</div>
+      </section>
+
+      <section id="inspector" class="inspector hidden" aria-label="File diff and editor">
+        <div class="inspector-header">
+          <div class="inspector-file-meta">
+            <span id="inspector-badge" class="status-badge">M</span>
+            <div class="inspector-titles">
+              <div id="inspector-filename" class="inspector-filename">file.js</div>
+              <div id="inspector-subpath" class="inspector-subpath">repo / path</div>
+            </div>
+          </div>
+          <div class="inspector-controls">
+            <div class="segmented">
+              <button id="tab-diff" class="seg-btn active" type="button">Diff</button>
+              <button id="tab-edit" class="seg-btn" type="button">Edit</button>
+            </div>
+            <button id="btn-open-editor" class="btn btn-ghost btn-sm" title="Open file in Antigravity editor">Open ↗</button>
+            <button id="btn-close-inspector" class="icon-btn" title="Close diff panel" aria-label="Close">✕</button>
+          </div>
+        </div>
+
+        <div id="inspector-subbar" class="inspector-subbar">
+          <div id="diff-stats" class="diff-stats"></div>
+          <div class="inspector-subbar-actions">
+            <button id="btn-inspector-stage" class="btn btn-ghost btn-sm hidden">Stage</button>
+            <button id="btn-inspector-unstage" class="btn btn-ghost btn-sm hidden">Unstage</button>
+            <button id="btn-save-file" class="btn btn-primary btn-sm hidden">Save</button>
+          </div>
+        </div>
+
+        <div id="diff-pane" class="inspector-body diff-pane"></div>
+        <div id="edit-pane" class="inspector-body edit-pane hidden">
+          <textarea id="file-editor" class="file-editor" spellcheck="false"></textarea>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

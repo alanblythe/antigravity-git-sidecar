@@ -1,0 +1,6 @@
+{
+  "name": "git-status-sidecar",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Antigravity multi-repo Git Status sidecar"
+}
